@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مكتبتي الرقمية</title>
+    <style>
+        body { background: #fdfcf0; font-family: sans-serif; text-align: center; direction: rtl; padding: 20px; }
+        .box { background: white; max-width: 500px; margin: auto; padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border-top: 10px solid #27ae60; }
+        select, button { width: 100%; padding: 15px; margin-top: 15px; border-radius: 10px; border: 1px solid #ddd; font-size: 16px; }
+        button { background: #27ae60; color: white; border: none; cursor: pointer; font-weight: bold; }
+        #displayZone { margin-top: 25px; padding: 20px; border-radius: 15px; background: #f9fbf9; display: none; }
+        .read-btn { background: #2980b9; color: white; text-decoration: none; display: inline-block; padding: 10px 20px; border-radius: 50px; margin-top: 15px; }
+    </style>
+</head>
+<body>
+<div class="box">
+    <h1>📚 مكتبتي الرقمية</h1>
+    <select id="categoryList"></select>
+    <button onclick="getMagicBook()">اكتشف كتاباً عشوائياً</button>
+    <div id="displayZone">
+        <h2 id="bTitle"></h2>
+        <p id="bAuthor" style="color: #27ae60; font-weight: bold;"></p>
+        <p id="bDesc"></p>
+        <a id="readLink" class="read-btn" target="_blank">📖 ابحث عن رابط القراءة</a>
+    </div>
+</div>
+
+<script>
+    // هنا البيانات الـ 50 اللي عملناها
+    const allBooks = [
+        {"title": "الخيميائي", "author": "باولو كويلو", "genre": "روايات", "desc": "رحلة البحث عن الحلم."},
+        {"title": "عزازيل", "author": "يوسف زيدان", "genre": "روايات", "desc": "صراع اللاهوت والذات."},
+        // ... (باقي الـ 50 كتاب)
+    ];
+
+    const selectMenu = document.getElementById('categoryList');
+    const categories = [...new Set(allBooks.map(item => item.genre))];
+    categories.forEach(cat => {
+        let el = document.createElement('option');
+        el.value = cat; el.textContent = cat;
+        selectMenu.appendChild(el);
+    });
+
+    function getMagicBook() {
+        const chosenCat = selectMenu.value;
+        const choices = allBooks.filter(book => book.genre === chosenCat);
+        if (choices.length > 0) {
+            const pick = choices[Math.floor(Math.random() * choices.length)];
+            document.getElementById('bTitle').innerText = pick.title;
+            document.getElementById('bAuthor').innerText = "تأليف: " + pick.author;
+            document.getElementById('bDesc').innerText = pick.desc;
+            document.getElementById('readLink').href = "https://www.google.com/search?q=تحميل+كتاب+" + pick.title + "+pdf";
+            document.getElementById('displayZone').style.display = 'block';
+        }
+    }
+</script>
+</body>
+</html>
