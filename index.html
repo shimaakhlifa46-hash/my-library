@@ -1,37 +1,90 @@
+
 <!DOCTYPE html>
 <html lang="ar">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>مكتبتي الرقمية</title>
+    <title>مكتبتي الرقمية التفاعلية</title>
     <style>
-        body { background: #fdfcf0; font-family: sans-serif; text-align: center; direction: rtl; padding: 20px; }
-        .box { background: white; max-width: 500px; margin: auto; padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border-top: 10px solid #27ae60; }
-        select, button { width: 100%; padding: 15px; margin-top: 15px; border-radius: 10px; border: 1px solid #ddd; font-size: 16px; }
-        button { background: #27ae60; color: white; border: none; cursor: pointer; font-weight: bold; }
-        #displayZone { margin-top: 25px; padding: 20px; border-radius: 15px; background: #f9fbf9; display: none; }
-        .read-btn { background: #2980b9; color: white; text-decoration: none; display: inline-block; padding: 10px 20px; border-radius: 50px; margin-top: 15px; }
+        body { background: #fdfcf0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; text-align: center; direction: rtl; padding: 20px; }
+        .box { background: white; max-width: 550px; margin: 30px auto; padding: 35px; border-radius: 25px; box-shadow: 0 15px 35px rgba(0,0,0,0.1); border-top: 10px solid #27ae60; }
+        h1 { color: #2c3e50; margin-bottom: 10px; }
+        select, button { width: 100%; padding: 14px; margin-top: 15px; border-radius: 12px; border: 1px solid #ddd; font-size: 17px; outline: none; }
+        button { background: #27ae60; color: white; border: none; cursor: pointer; font-weight: bold; transition: 0.3s; }
+        button:hover { background: #219150; transform: scale(1.02); }
+        #displayZone { margin-top: 25px; padding: 20px; border-radius: 15px; background: #f9fbf9; display: none; border: 1px solid #eef2ee; }
+        .read-btn { background: #2980b9; color: white; text-decoration: none; display: inline-block; padding: 12px 25px; border-radius: 50px; margin-top: 20px; font-weight: bold; }
     </style>
 </head>
 <body>
 <div class="box">
-    <h1>📚 مكتبتي الرقمية</h1>
+    <h1>📚 مكتبتي الرقمية (50 كتاب)</h1>
+    <p style="color: #7f8c8d;">اختر القسم المفضل واضغط للاقتراح</p>
     <select id="categoryList"></select>
     <button onclick="getMagicBook()">اكتشف كتاباً عشوائياً</button>
     <div id="displayZone">
-        <h2 id="bTitle"></h2>
-        <p id="bAuthor" style="color: #27ae60; font-weight: bold;"></p>
-        <p id="bDesc"></p>
-        <a id="readLink" class="read-btn" target="_blank">📖 ابحث عن رابط القراءة</a>
+        <h2 id="bTitle" style="color: #2c3e50;"></h2>
+        <p id="bAuthor" style="color: #27ae60; font-weight: bold; font-size: 18px;"></p>
+        <p id="bDesc" style="color: #555; line-height: 1.6;"></p>
+        <a id="readLink" class="read-btn" target="_blank">📖 ابحث عن رابط القراءة (PDF)</a>
     </div>
 </div>
 
 <script>
-    // هنا البيانات الـ 50 اللي عملناها
     const allBooks = [
-        {"title": "الخيميائي", "author": "باولو كويلو", "genre": "روايات", "desc": "رحلة البحث عن الحلم."},
-        {"title": "عزازيل", "author": "يوسف زيدان", "genre": "روايات", "desc": "صراع اللاهوت والذات."},
-        // ... (باقي الـ 50 كتاب)
+        {"title": "الخيميائي", "author": "باولو كويلو", "genre": "روايات", "desc": "رحلة البحث عن الحلم والكنز الشخصي."},
+        {"title": "عزازيل", "author": "يوسف زيدان", "genre": "روايات", "desc": "صراع اللاهوت والذات في القرن الخامس الميلادي."},
+        {"title": "ثلاثية غرناطة", "author": "رضوى عاشور", "genre": "تاريخ", "desc": "ملحمة سقوط الأندلس في ثلاث روايات مذهلة."},
+        {"title": "الفيل الأزرق", "author": "أحمد مراد", "genre": "رعب", "desc": "رحلة نفسية غامضة داخل مستشفى العباسية."},
+        {"title": "قواعد العشق الأربعون", "author": "إليف شافاق", "genre": "روايات", "desc": "جلال الدين الرومي وشمس التبريزي وقوة الحب."},
+        {"title": "1984", "author": "جورج أورويل", "genre": "روايات", "desc": "عالم شمولي مخيف يراقب فيه الأخ الأكبر كل شيء."},
+        {"title": "عادات ذرية", "author": "جيمس كلير", "genre": "تنمية بشرية", "desc": "كيف تبني عادات صغيرة تؤدي لنتائج عظيمة."},
+        {"title": "سيكولوجية الجماهير", "author": "غوستاف لوبون", "genre": "تاريخ", "desc": "دراسة كلاسيكية في كيفية تفكير وحركة الشعوب."},
+        {"title": "أقوم قيلاً", "author": "سلطان الموسى", "genre": "تنمية بشرية", "desc": "رحلة في البحث عن الذات ومناقشة العقائد."},
+        {"title": "أولاد حارتنا", "author": "نجيب محفوظ", "genre": "روايات", "desc": "ملحمة رمزية عن الصراع بين الخير والشر."},
+        {"title": "مخطوطة بن إسحاق", "author": "حسن الجندي", "genre": "رعب", "desc": "رعب شرقي أصيل عن عالم الجن والمخطوطات."},
+        {"title": "الأب الغني والأب الفقير", "author": "روبرت كيوساكي", "genre": "تنمية بشرية", "desc": "دروس في إدارة المال والحرية المالية."},
+        {"title": "تاريخ موجز للزمن", "author": "ستيفن هوكينج", "genre": "تاريخ", "desc": "شرح نشأة الكون بأسلوب علمي مبسط."},
+        {"title": "ساق البامبو", "author": "سعود السنعوسي", "genre": "روايات", "desc": "بحث في الهوية بين الفلبين والكويت."},
+        {"title": "نظرية الفستق", "author": "فهد الأحمدي", "genre": "تنمية بشرية", "desc": "مقالات لتغيير طريقة تفكيرك وحكمك على الأمور."},
+
+
+{"title": "البيت الملعون", "author": "شيرين هنائي", "genre": "رعب", "desc": "أحداث غامضة ومخيفة داخل بيت مسكون."},
+        {"title": "عبقرية عمر", "author": "عباس العقاد", "genre": "تاريخ", "desc": "تحليل نفسي وعبقري لشخصية عمر بن الخطاب."},
+        {"title": "فن اللامبالاة", "author": "مارك مانسون", "genre": "تنمية بشرية", "desc": "كيف تعيش حياة تخالف التوقعات التقليدية."},
+        {"title": "مقدمة ابن خلدون", "author": "ابن خلدون", "genre": "تاريخ", "desc": "حجر الأساس لعلم الاجتماع وفلسفة التاريخ."},
+        {"title": "نادي القتال", "author": "تشاك بولانيك", "genre": "روايات", "desc": "تمرد على المجتمع الاستهلاكي والبحث عن الذات."},
+        {"title": "أنتيخريستوس", "author": "أحمد خالد مصطفى", "genre": "رعب", "desc": "مزيج بين الحقائق التاريخية والأساطير الغامضة."},
+        {"title": "قوة العقل الباطن", "author": "جوزيف ميرفي", "genre": "تنمية بشرية", "desc": "اكتشاف القوى الكامنة لتغيير حياتك."},
+        {"title": "تراب الماس", "author": "أحمد مراد", "genre": "رعب", "desc": "جريمة قتل تكشف فساداً يمتد لأجيال."},
+        {"title": "البؤساء", "author": "فيكتور هوجو", "genre": "روايات", "desc": "ملحمة إنسانية عن الظلم الاجتماعي والنضال."},
+        {"title": "شيفرة دافنشي", "author": "دان براون", "genre": "روايات", "desc": "مغامرة تجمع بين الفن والدين والرموز السرية."},
+        {"title": "مملكة البلاغة", "author": "حنان لاشين", "genre": "روايات", "desc": "رحلة خيالية في عالم القراءة والكتب."},
+        {"title": "يوتوبيا", "author": "أحمد خالد توفيق", "genre": "روايات", "desc": "تخيل لمستقبل مصر وانقسام المجتمع لطبقتين."},
+        {"title": "الذكاء العاطفي", "author": "دانيال جولمان", "genre": "تنمية بشرية", "desc": "أهمية المشاعر في تحقيق النجاح الشخصي."},
+        {"title": "قصر الشوق", "author": "نجيب محفوظ", "genre": "روايات", "desc": "الجزء الثاني من الثلاثية وحياة المصريين."},
+        {"title": "فن الحرب", "author": "سون تزو", "genre": "تاريخ", "desc": "استراتيجيات قديمة تصلح للحروب والإدارة."},
+        {"title": "كافكا على الشاطئ", "author": "هاروكي موراكامي", "genre": "روايات", "desc": "واقعية سحرية تأخذك في رحلة يابانية."},
+        {"title": "انظر حولك", "author": "مصطفى محمود", "genre": "تنمية بشرية", "desc": "تأملات في الكون والحياة والإيمان."},
+        {"title": "موسوعة الظلام", "author": "أحمد خالد توفيق", "genre": "رعب", "desc": "قصص قصيرة عن عالم الماورائيات."},
+        {"title": "الجمهورية", "author": "أفلاطون", "genre": "تاريخ", "desc": "فلسفة بناء الدولة المثالية والعدالة."},
+        {"title": "الجريمة والعقاب", "author": "دوستويفسكي", "genre": "روايات", "desc": "صراع النفس البشرية مع الضمير والندم."},
+        {"title": "دع القلق وابدأ الحياة", "author": "ديل كارنيجي", "genre": "تنمية بشرية", "desc": "نصائح عملية للتخلص من التوتر وضغوط الحياة."},
+        {"title": "رحلتي من الشك للإيمان", "author": "مصطفى محمود", "genre": "تنمية بشرية", "desc": "كتاب فلسفي يتناول رحلة فكرية عميقة."},
+        {"title": "الفيلسوف", "author": "رضوى عاشور", "genre": "روايات", "desc": "قصة إنسانية ممزوجة بالفلسفة والواقع."},
+        {"title": "هاري بوتر", "author": "جيه كيه رولينج", "genre": "روايات", "desc": "عالم السحر والمغامرة والصداقة."},
+        {"title": "تاريخ الخلفاء", "author": "جلال الدين السيوطي", "genre": "تاريخ", "desc": "توثيق لحياة الخلفاء منذ عهد الصديق."},
+        {"title": "رواية 1919", "author": "أحمد مراد", "genre": "تاريخ", "desc": "كفاح الشعب المصري ضد الاحتلال الإنجليزي."},
+        {"title": "لماذا ننام", "author": "ماثيو ووكر", "genre": "تنمية بشرية", "desc": "كشف أسرار النوم وتأثيره على الصحة."},
+        {"title": "عصر العلم", "author": "أحمد زويل", "genre": "تاريخ", "desc": "رحلة عالم مصري من دمنهور إلى نوبل."},
+        {"title": "كتاب لا تحزن", "author": "عائض القرني", "genre": "تنمية بشرية", "desc": "رسائل إيجابية للتفاؤل ومواجهة المصاعب."},
+        {"title": "ألف ليلة وليلة", "author": "مؤلف مجهول", "genre": "روايات", "desc": "كلاسيكية الأدب العربي والقصص الخيالية."},
+
+{"title": "مائة عام من العزلة", "author": "ماركيز", "genre": "روايات", "desc": "أعظم روايات الواقعية السحرية في التاريخ."},
+        {"title": "فهرست ابن النديم", "author": "ابن النديم", "genre": "تاريخ", "desc": "أهم فهرس للكتب العربية القديمة."},
+        {"title": "مدخل لعلوم المكتبات", "author": "محمد عبد الهادي", "genre": "تاريخ", "desc": "لفهم أساسيات علم المكتبات."},
+        {"title": "البحث عن وليد مسعود", "author": "جبرا إبراهيم", "genre": "روايات", "desc": "لغز اختفاء شخصية في قالب أدبي."},
+        {"title": "خوارق اللاشعور", "author": "علي الوردي", "genre": "تنمية بشرية", "desc": "دراسة في طبيعة النفس البشرية والمجتمع."}
     ];
 
     const selectMenu = document.getElementById('categoryList');
@@ -45,13 +98,15 @@
     function getMagicBook() {
         const chosenCat = selectMenu.value;
         const choices = allBooks.filter(book => book.genre === chosenCat);
+        const resultArea = document.getElementById('displayZone');
         if (choices.length > 0) {
             const pick = choices[Math.floor(Math.random() * choices.length)];
             document.getElementById('bTitle').innerText = pick.title;
             document.getElementById('bAuthor').innerText = "تأليف: " + pick.author;
             document.getElementById('bDesc').innerText = pick.desc;
-            document.getElementById('readLink').href = "https://www.google.com/search?q=تحميل+كتاب+" + pick.title + "+pdf";
-            document.getElementById('displayZone').style.display = 'block';
+            const searchQuery = "تحميل كتاب " + pick.title + " " + pick.author + " pdf";
+            document.getElementById('readLink').href = "https://www.google.com/search?q=" + encodeURIComponent(searchQuery);
+            resultArea.style.display = 'block';
         }
     }
 </script>
